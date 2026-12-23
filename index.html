@@ -5,145 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pei Haoyang | Hebei Normal University</title>
 <meta name="description" content="Pei Haoyang — Software Engineering undergraduate at Hebei Normal University.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%232f5496'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Georgia,serif'>P</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%237a1f2b'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif'>P</text></svg>">
 <style>
   :root{
-    --accent:#2f5496; --accent-dark:#1f3864; --text:#222; --muted:#666;
-    --border:#e3e6ea; --bg:#fff; --tag-bg:#eef2f8;
+    --accent:#7a1f2b;          /* deep burgundy — distinct from the usual academic blue */
+    --accent-soft:#a34a56;
+    --ink:#1c1c1e; --muted:#5f6368; --line:#e8e2e0; --bg:#fdfcfb;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.65;background:var(--bg)}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+       font-size:15.5px;line-height:1.7}
   a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .layout{max-width:1080px;margin:0 auto;padding:48px 24px 64px;display:grid;grid-template-columns:250px 1fr;gap:56px}
-  /* Sidebar */
-  .sidebar{text-align:left}
-  .avatar{width:170px;height:170px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
-  .sidebar h1{font-family:Georgia,"Times New Roman",serif;font-size:28px;margin:20px 0 4px;color:var(--accent-dark)}
-  .sidebar .role{color:var(--muted);margin:0 0 2px;font-size:15px}
-  .sidebar .affil{margin:0 0 18px;font-size:15px}
-  .links{list-style:none;padding:0;margin:0;border-top:1px solid var(--border)}
-  .links li{border-bottom:1px solid var(--border)}
-  .links a{display:block;padding:9px 2px;font-size:15px}
-  .interests-side{margin-top:22px;font-size:14px;color:var(--muted)}
-  .interests-side strong{color:var(--text);display:block;margin-bottom:6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-  /* Main */
-  main{min-width:0}
-  nav.top{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px;font-size:15px}
-  section{margin-top:34px}
-  h2{font-family:Georgia,"Times New Roman",serif;font-size:23px;color:var(--accent-dark);border-bottom:2px solid var(--accent);padding-bottom:6px;margin:0 0 16px}
-  p{margin:0 0 14px}
-  .news{list-style:none;padding:0;margin:0}
-  .news li{margin-bottom:8px}
-  .news .date{font-weight:600;color:var(--accent-dark);margin-right:8px;white-space:nowrap}
-  .project{border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin-bottom:16px}
-  .project h3{margin:0 0 6px;font-size:18px}
-  .project h3 .cn{color:var(--muted);font-weight:400;font-size:15px;margin-left:8px}
-  .project p{margin:0 0 10px;color:#333}
-  .tags{display:flex;gap:8px;flex-wrap:wrap}
-  .tag{background:var(--tag-bg);color:var(--accent-dark);border-radius:999px;padding:2px 11px;font-size:13px}
-  .edu{list-style:none;padding:0;margin:0}
+  a:hover{color:var(--accent-soft);text-decoration:underline}
+  .wrapper{width:960px;max-width:94vw;margin:0 auto}
+
+  /* ---------- left column (fixed on desktop, like classic academic homepages) ---------- */
+  header{width:232px;float:left;position:fixed;padding-top:56px}
+  .avatar{width:168px;height:168px;border-radius:14px;object-fit:cover;
+          border:1px solid var(--line);box-shadow:0 2px 10px rgba(60,20,25,.08)}
+  header h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:600;
+            margin:18px 0 6px;color:var(--ink);line-height:1.25}
+  .position{font-size:15px;margin:0;color:var(--ink)}
+  .affiliation{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+  .location{margin:10px 0 0;color:var(--muted);font-size:14px}
+  .social{margin-top:16px;display:flex;gap:12px;align-items:center}
+  .social a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+  .social a:hover{color:var(--accent);text-decoration:none}
+  .social svg{width:20px;height:20px;fill:currentColor}
+  .side-nav{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;
+            display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+  .side-nav a{color:var(--muted)}
+  .side-nav a:hover{color:var(--accent);text-decoration:none}
+  .side-foot{margin-top:34px;color:#9a9290;font-size:12.5px;line-height:1.6}
+
+  /* ---------- right column ---------- */
+  section{width:660px;float:right;padding:56px 0 70px}
+  section h2{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600;
+             margin:38px 0 14px;color:var(--ink)}
+  section h2:first-child{margin-top:6px}
+  section h2::after{content:"";display:block;width:34px;height:2px;background:var(--accent);margin-top:7px}
+  p{margin:0 0 13px}
+
+  .news{list-style:none;margin:0;padding:0}
+  .news li{margin-bottom:7px;padding-left:2px}
+  .news .date{font-weight:600;color:var(--accent);margin-right:7px;white-space:nowrap}
+
+  /* projects listed like publications: title, description, venue-style tech line */
+  .pub{margin:0 0 22px;padding-left:16px;border-left:2px solid var(--line)}
+  .pub:hover{border-left-color:var(--accent)}
+  .pub .title{font-weight:600;font-size:16px}
+  .pub .title .cn{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+  .pub .desc{margin:3px 0 4px;color:#333}
+  .pub .tech{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-soft)}
+
+  .edu{list-style:none;margin:0;padding:0}
   .edu li{margin-bottom:8px}
   .skills{color:#333}
-  footer{max-width:1080px;margin:0 auto;padding:20px 24px 40px;border-top:1px solid var(--border);color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-  @media (max-width:760px){
-    .layout{grid-template-columns:1fr;gap:28px;padding-top:32px}
-    .sidebar{text-align:center}
-    .avatar{width:130px;height:130px}
-    .links a{text-align:center}
-    .interests-side{text-align:center}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:960px){
+    .wrapper{width:auto;padding:0 22px}
+    header{width:auto;float:none;position:static;padding-top:36px;text-align:center}
+    .avatar{width:132px;height:132px}
+    .social,.side-nav{justify-content:center}
+    .side-nav{flex-direction:row;flex-wrap:wrap;gap:16px}
+    .side-foot{display:none}
+    section{width:auto;float:none;padding:8px 0 56px}
   }
 </style>
 </head>
 <body>
-<div class="layout">
-  <aside class="sidebar">
+<div class="wrapper">
+
+  <header>
     <img class="avatar" src="https://avatars.githubusercontent.com/u/324746208?v=4" alt="Pei Haoyang">
     <h1>Pei Haoyang</h1>
-    <p class="role">Undergraduate Student</p>
-    <p class="affil">Software Engineering<br>Hebei Normal University</p>
-    <ul class="links">
-      <li><a href="https://github.com/lingyange06">GitHub</a></li>
-    </ul>
-  </aside>
-
-  <main>
-    <nav class="top">
-      <a href="#about">About</a>
+    <p class="position">Undergraduate Student</p>
+    <p class="affiliation">Software Engineering<br>Hebei Normal University</p>
+    <p class="location">Shijiazhuang, China</p>
+    <div class="social">
+      <a href="https://github.com/lingyange06" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <nav class="side-nav">
+      <a href="#about">About Me</a>
       <a href="#news">News</a>
       <a href="#projects">Projects</a>
       <a href="#education">Education</a>
     </nav>
+    <p class="side-foot">© 2026 Pei Haoyang<br>Powered by GitHub Pages</p>
+  </header>
 
-    <section id="about">
-      <h2>About Me</h2>
-      <p>
-        I am Pei Haoyang, a sophomore undergraduate majoring in Software Engineering at
-        Hebei Normal University.
-      </p>
-      <p>
-        I build full-stack web applications end to end — from requirements and system
-        design to deployment on cloud servers — including LLM-powered learning tools
-        and campus workflow systems.
-      </p>
-    </section>
+  <section>
+    <h2 id="about">About Me</h2>
+    <p>
+      I am Pei Haoyang, a sophomore undergraduate majoring in Software Engineering at
+      Hebei Normal University.
+    </p>
+    <p>
+      I build full-stack web applications end to end — from requirements and system
+      design to deployment on cloud servers — including LLM-powered learning tools
+      and campus workflow systems.
+    </p>
 
-    <section id="news">
-      <h2>News</h2>
-      <ul class="news">
-        <li><span class="date">[Dec. 2026]</span> This homepage is now online.</li>
-        <li><span class="date">[Dec. 2026]</span> Deployed an LLM-powered learning platform (<em>笨蛋学生开窍了</em>) on a cloud server with Docker, with automated tests and health monitoring.</li>
-        <li><span class="date">[Nov. 2026]</span> Built a lab recruitment and selection workflow system for student training labs, covering application, interview, and offer stages for students, mentors, and administrators.</li>
-      </ul>
-    </section>
+    <h2 id="news">News</h2>
+    <ul class="news">
+      <li><span class="date">[Dec. 2026]</span> This homepage is now online.</li>
+      <li><span class="date">[Dec. 2026]</span> Deployed an LLM-powered learning platform (<em>笨蛋学生开窍了</em>) on a cloud server with Docker, with automated tests and health monitoring.</li>
+      <li><span class="date">[Nov. 2026]</span> Built a lab recruitment and selection workflow system for student training labs, covering application, interview, and offer stages for students, mentors, and administrators.</li>
+    </ul>
 
-    <section id="projects">
-      <h2>Selected Projects</h2>
+    <h2 id="projects">Selected Projects</h2>
 
-      <div class="project">
-        <h3><a href="https://github.com/lingyange06/student">AI Learning Platform</a><span class="cn">笨蛋学生开窍了</span></h3>
-        <p>An LLM-powered learning platform that guides students through daily topics with
-        Socratic-style dialogue. Built with React, Vite and TypeScript on the front end and a
-        zero-dependency Node.js server proxying the DeepSeek API, with an offline mock fallback
-        so the demo never breaks. Deployed via Docker on Alibaba Cloud.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">LLM API</span><span class="tag">Docker</span></div>
-      </div>
+    <div class="pub">
+      <div class="title"><a href="https://github.com/lingyange06/student">AI Learning Platform</a><span class="cn">笨蛋学生开窍了</span></div>
+      <p class="desc">An LLM-powered learning platform that guides students through daily topics with
+      Socratic-style dialogue. React, Vite and TypeScript front end; a zero-dependency Node.js
+      server proxying the DeepSeek API, with an offline mock fallback so the demo never breaks.
+      Deployed via Docker on Alibaba Cloud.</p>
+      <div class="tech">React · TypeScript · Node.js · LLM API · Docker</div>
+    </div>
 
-      <div class="project">
-        <h3>Lab Selection Workflow System<span class="cn">学生实训室进组选拔流程</span></h3>
-        <p>A multi-role system (students, mentors, college administrators) that runs the full
-        training-lab selection process: intention submission, multi-round interviews, tentative
-        admission, offers, and result publication, with quota management and objection handling.
-        Java back end with MySQL, containerised deployment with automated releases.</p>
-        <div class="tags"><span class="tag">Java</span><span class="tag">Vue</span><span class="tag">MySQL</span><span class="tag">Docker</span></div>
-      </div>
+    <div class="pub">
+      <div class="title">Lab Selection Workflow System<span class="cn">学生实训室进组选拔流程</span></div>
+      <p class="desc">A multi-role system (students, mentors, college administrators) that runs the full
+      training-lab selection process: intention submission, multi-round interviews, tentative
+      admission, offers, and result publication, with quota management and objection handling.</p>
+      <div class="tech">Java · Vue · MySQL · Docker</div>
+    </div>
 
-      <div class="project">
-        <h3><a href="https://github.com/lingyange06/qimogoal">Plan · Exam-Prep Journal</a><span class="cn">期末备考手账</span></h3>
-        <p>An installable PWA for finals preparation: long-term goals per subject and daily
-        time-slot goals with check-off, cloud sync across devices, and photo uploads.
-        Pure static Vite app with serverless sync endpoints.</p>
-        <div class="tags"><span class="tag">Vite</span><span class="tag">PWA</span><span class="tag">Serverless</span><span class="tag">Cloud Sync</span></div>
-      </div>
+    <div class="pub">
+      <div class="title"><a href="https://github.com/lingyange06/qimogoal">Plan · Exam-Prep Journal</a><span class="cn">期末备考手账</span></div>
+      <p class="desc">An installable PWA for finals preparation: long-term goals per subject and daily
+      time-slot goals with check-off, cloud sync across devices, and photo uploads.
+      Pure static Vite app with serverless sync endpoints.</p>
+      <div class="tech">Vite · PWA · Serverless · Cloud Sync</div>
+    </div>
 
-      </div>
-    </section>
+    <h2 id="education">Education</h2>
+    <ul class="edu">
+      <li><strong>B.Eng. in Software Engineering</strong> (in progress, sophomore year)<br>
+      Hebei Normal University, Shijiazhuang, China</li>
+    </ul>
+    <p class="skills"><strong>Skills:</strong> TypeScript / JavaScript, Java, React, Vue, Node.js,
+    MySQL, Docker, Git, Linux server deployment.</p>
+  </section>
 
-    <section id="education">
-      <h2>Education</h2>
-      <ul class="edu">
-        <li><strong>B.Eng. in Software Engineering</strong> (in progress, sophomore year)<br>
-        Hebei Normal University, Shijiazhuang, China</li>
-      </ul>
-      <p class="skills"><strong>Skills:</strong> TypeScript / JavaScript, Java, React, Vue, Node.js,
-      MySQL, Docker, Git, Linux server deployment.</p>
-    </section>
-  </main>
 </div>
-
-<footer>
-  <span>© 2026 Pei Haoyang</span>
-  <span>Powered by GitHub Pages</span>
-</footer>
 </body>
 </html>
